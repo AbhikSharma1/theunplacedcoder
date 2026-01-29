@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Vault | TheUnplacedCoder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;600;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --p: #00f2ff;
+            --s: #7000ff;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: #fff; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 8%; background: transparent;
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 2000; border-bottom: 1px solid var(--border);
+            transition: 0.4s;
+        }
+        header.scrolled { background: rgba(5, 5, 5, 0.95); height: 70px; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: #fff; text-decoration: none; font-family: 'Space Grotesk'; z-index: 2102; }
+        .logo span { color: var(--p); text-shadow: 0 0 15px var(--p); }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--p); text-shadow: 0 0 10px var(--p); }
+
+        .hamburger { display: none; cursor: pointer; z-index: 2102; position: relative; }
+        .hamburger div { width: 30px; height: 3px; background-color: #fff; margin: 6px; transition: 0.4s; border-radius: 3px; }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed; right: 0; top: 0; height: 100vh; width: 100%; 
+                background: rgba(5, 5, 5, 0.98); flex-direction: column; 
+                align-items: center; justify-content: center; 
+                transform: translateX(100%); transition: 0.5s ease-in-out;
+                z-index: 2101;
+            }
+            .nav-links.nav-active { transform: translateX(0); }
+            .nav-links li { margin: 1.5rem 0; width: 100%; text-align: center; }
+            .nav-links a { font-size: 1.8rem; font-family: 'Space Grotesk'; display: block; width: 100%; }
+            .hamburger { display: block; }
+        }
+
+        .toggle .line1 { transform: rotate(-45deg) translate(-6px, 7px); background: var(--p); }
+        .toggle .line2 { opacity: 0; transform: translateX(-20px); }
+        .toggle .line3 { transform: rotate(45deg) translate(-6px, -7px); background: var(--p); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 45vh; width: 100%;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 5%; border-bottom: 1px solid var(--border);
+        }
+        .hero h1 { font-family: 'Space Grotesk'; font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 700; letter-spacing: -1px; }
+        .hero h1 span { color: var(--p); text-shadow: 0 0 20px var(--p); }
+
+        /* --- MEME GRID --- */
+        .section { padding: 80px 8%; }
+        .meme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+        .meme-card {
+            background: #0d0d0d; border: 1px solid var(--border); border-radius: 24px;
+            overflow: hidden; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; position: relative;
+        }
+        .meme-card:hover { transform: translateY(-12px); border-color: var(--p); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); }
+
+        .meme-img-container { height: 200px; position: relative; overflow: hidden; background: #111; }
+        .meme-img-container::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent, #0d0d0d); }
+        .meme-img-container img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; transition: 0.5s; }
+        .meme-card:hover .meme-img-container img { opacity: 0.9; transform: scale(1.1); }
+
+        .meme-info { padding: 20px; }
+        .meme-tag { background: rgba(0, 242, 255, 0.1); color: var(--p); font-size: 0.65rem; padding: 4px 12px; border-radius: 50px; text-transform: uppercase; font-weight: 800; border: 1px solid var(--p); margin-bottom: 10px; display: inline-block; }
+        .meme-info h3 { font-size: 1rem; color: #fff; margin-bottom: 5px; }
+
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); display: none; justify-content: center; align-items: center; z-index: 3000; padding: 20px; }
+        .modal-content { background: #0d0d0d; width: 100%; max-width: 750px; max-height: 85vh; overflow-y: auto; border-radius: 20px; border: 1px solid var(--p); position: relative; animation: modalIn 0.3s ease; }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .close-modal { position: absolute; top: 15px; right: 15px; font-size: 1.8rem; color: #fff; cursor: pointer; z-index: 10; }
+        .modal-body { padding: 30px; }
+        .modal-body img { width: 100%; border-radius: 10px; margin-bottom: 20px; border: 1px solid #333; }
+        .modal-body h2 { font-family: 'Space Grotesk'; font-size: 1.8rem; color: var(--p); margin-bottom: 10px; }
+        .modal-body p { line-height: 1.8; color: #ccc; font-size: 1rem; }
+
+        /* --- COMEDY SECTION --- */
+        .comedy-box { margin-top: 60px; background: var(--glass); border: 1px solid var(--s); border-radius: 20px; padding: 40px; text-align: center; }
+        .comedy-box h2 { font-family: 'Space Grotesk'; color: var(--p); margin-bottom: 15px; }
+        .comedy-box p { color: #ccc; line-height: 1.8; font-style: italic; }
+
+        /* --- FOOTER (BACK TO ORIGINAL FORM STYLE) --- */
+        footer { padding: 60px 5%; background: #050505; border-top: 1px solid var(--glass); text-align: center; }
+        .footer-form-container { max-width: 900px; margin: 40px auto; width: 100%; }
+        .f-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; text-align: left; }
+        .f-form textarea, .f-btn { grid-column: span 2; }
+        .f-form input, .f-form textarea { width: 100%; padding: 15px; background: #111; border: 1px solid #333; color: #fff; border-radius: 10px; outline: none; }
+        .f-btn { padding: 15px; background: var(--s); color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 2px;}
+        .f-btn:hover { background: var(--p); color: #000; box-shadow: 0 0 20px var(--p); }
+        .socials { margin-top: 30px; display: flex; justify-content: center; gap: 20px; }
+        .socials a { color: #fff; font-size: 1.5rem; transition: 0.3s; }
+        .socials a:hover { color: var(--p); transform: translateY(-5px); }
+
+        @media (max-width: 600px) { 
+            .meme-grid { grid-template-columns: 1fr; } 
+            .section { padding: 40px 5%; } 
+            .modal-content { padding: 20px; }
+            .f-form { grid-template-columns: 1fr; }
+            .f-form textarea, .f-btn { grid-column: span 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="navbar">
+        <a href="index.html" class="logo">TheUnplaced<span>Coder</span></a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="memes.html" class="active">Memes</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <div class="line1"></div><div class="line2"></div><div class="line3"></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 data-aos="zoom-out">Meme <span>Vault</span></h1>
+        <p style="color: #666; font-family: 'Fira Code'; margin-top: 15px;">// 404: Placement Not Found, 200: Dukh Found</p>
+    </section>
+
+    <section class="section">
+        <div class="meme-grid">
+            <div class="meme-card" onclick="openModal('meme1')" data-aos="fade-up">
+                <div class="meme-img-container"><img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800"></div>
+                <div class="meme-info"><span class="meme-tag">Logic</span><h3>The 'typeof' Dhokha 🤡</h3><p>> Click to cry</p></div>
+            </div>
+            <div class="meme-card" onclick="openModal('meme2')" data-aos="fade-up" data-aos-delay="100">
+                <div class="meme-img-container"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800"></div>
+                <div class="meme-info"><span class="meme-tag">Corporate</span><h3>Placement Paradox 📉</h3><p>> Click to cry</p></div>
+            </div>
+            <div class="meme-card" onclick="openModal('meme3')" data-aos="fade-up" data-aos-delay="200">
+                <div class="meme-img-container"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"></div>
+                <div class="meme-info"><span class="meme-tag">Frontend</span><h3>CSS Centering Pain 😫</h3><p>> Click to cry</p></div>
+            </div>
+            <div class="meme-card" onclick="openModal('meme6')" data-aos="fade-up">
+                <div class="meme-img-container"><img src="https://www.brookings.edu/wp-content/uploads/2024/12/college-study-group.jpg?quality=75&w=1500"></div>
+                <div class="meme-info"><span class="meme-tag">Engineering</span><h3>College Attendance 🏃‍♂️</h3><p>> Click to cry</p></div>
+            </div>
+            <div class="meme-card" onclick="openModal('meme7')" data-aos="fade-up">
+                <div class="meme-img-container"><img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800"></div>
+                <div class="meme-info"><span class="meme-tag">MERN</span><h3>MERN Reality Check 🧱</h3><p>> Click to cry</p></div>
+            </div>
+            <div class="meme-card" onclick="openModal('meme9')" data-aos="fade-up">
+                <div class="meme-img-container"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800"></div>
+                <div class="meme-info"><span class="meme-tag">Owl Life</span><h3>Coffee logic ☕</h3><p>> Click to cry</p></div>
+            </div>
+        </div>
+
+        <div class="comedy-box" data-aos="zoom-in">
+            <h2>Bhopali <span>Coder</span> Truth 😂</h2>
+            <p>"Jab Proctor sir ka call aata hai aur tum backend deploy kar rahe hote ho, wahi asli stress management hai bade! Placement toh feature hai, struggle hi asli source code hai."</p>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content"><span class="close-modal" onclick="closeModal()">&times;</span><div class="modal-body" id="modalBody"></div></div>
+    </div>
+
+    <footer>
+        <h2 style="color: var(--p); font-style: italic; font-family: 'Space Grotesk';">Chal yaar collaborate karoge? 🤝</h2>
+        <div class="footer-form-container">
+            <form class="f-form">
+                <input type="text" placeholder="Tera Naam" required>
+                <input type="email" placeholder="Email ID" required>
+                <textarea rows="4" placeholder="Kya puchna hai bade?" required></textarea>
+                <button type="submit" class="f-btn">Pucho! 🚀</button>
+            </form>
+        </div>
+        <div class="socials">
+            <a href="https://instagram.com/TheUnplacedCoder"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com/AbhikSharma1"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/abhik-sharma-048722272/"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p style="margin-top:20px; font-size:0.8rem; color:#444;">&copy; 2026 TheUnplacedCoder | Abhik@1623🐦‍🔥</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => { navLinks.classList.toggle('nav-active'); hamburger.classList.toggle('toggle'); });
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const articles = {
+            meme1: { title: "The 'typeof' Dhokha 🤡", img: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800", content: "JavaScript mein <code>typeof null</code> 'object' aata hai. Ye bug nahi, ye emotional damage hai jo hum 1995 se jhel rahe hain. 😂" },
+            meme2: { title: "Placement Paradox 📉", img: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800", content: "HR: 'Hume entry-level dev chahiye 5 saal ke experience ke saath.' <br> Me: 'Sir meri umar hi 20 saal hai!' <br> HR: 'Toh dosti karoge?'" },
+            meme3: { title: "CSS Centering Pain 😫", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800", content: "Ek div center karne ke liye 3 stackoverflow tabs, 2 tutorial aur 1 cup coffee lagti hai. Fir pata chalta hai ki spelling galat thi. 🤝" },
+            meme6: { title: "College Attendance 🏃‍♂️", img: "https://www.brookings.edu/wp-content/uploads/2024/12/college-study-group.jpg?quality=75&w=1500", content: "Coding seekhne gaye the, par proxy lagana seekh kar aa gaye. 75% attendance hi asli data structure hai bade! 🏛️" },
+            meme7: { title: "MERN Reality Check 🧱", img: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800", content: "React seekha toh laga king hoon, fir Node ne bataya ki tu abhi baccha hai. Full stack bante bante full stress ho gaya. 🥲" },
+            meme9: { title: "Coffee logic ☕", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800", content: "Raat ke 2 baje wali coffee hi dimaag ke logic gates kholti hai. Engineering coffee bina adhuri hai bade! 🦉" }
+        };
+
+        function openModal(id) {
+            const data = articles[id];
+            document.getElementById('modalBody').innerHTML = `
+                <img src="${data.img}" alt="meme">
+                <h2>${data.title}</h2>
+                <p>${data.content}</p>
+            `;
+            document.getElementById('modalOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = e => { if (e.target.id == 'modalOverlay') closeModal(); }
+    </script>
+</body>
+</html>

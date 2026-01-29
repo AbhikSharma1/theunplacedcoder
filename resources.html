@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | TheUnplacedCoder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;600;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --p: #00f2ff;
+            --s: #7000ff;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: #fff; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 8%; background: transparent;
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 2000; border-bottom: 1px solid var(--border);
+            transition: 0.4s;
+        }
+        header.scrolled { background: rgba(5, 5, 5, 0.95); height: 70px; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: #fff; text-decoration: none; font-family: 'Space Grotesk'; z-index: 2102; }
+        .logo span { color: var(--p); text-shadow: 0 0 15px var(--p); }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--p); text-shadow: 0 0 10px var(--p); }
+
+        /* --- MOBILE NAV --- */
+        .hamburger { display: none; cursor: pointer; z-index: 2102; position: relative; }
+        .hamburger div { width: 30px; height: 3px; background-color: #fff; margin: 6px; transition: 0.4s; border-radius: 3px; }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed; right: 0; top: 0; height: 100vh; width: 100%; 
+                background: rgba(5, 5, 5, 0.98); flex-direction: column; 
+                align-items: center; justify-content: center; 
+                transform: translateX(100%); transition: 0.5s ease-in-out;
+                z-index: 2101;
+            }
+            .nav-links.nav-active { transform: translateX(0); }
+            .nav-links li { margin: 1.5rem 0; width: 100%; text-align: center; }
+            .nav-links a { font-size: 1.8rem; font-family: 'Space Grotesk'; display: block; width: 100%; padding: 10px 0; }
+            .hamburger { display: block; }
+        }
+
+        .toggle .line1 { transform: rotate(-45deg) translate(-6px, 7px); background: var(--p); }
+        .toggle .line2 { opacity: 0; transform: translateX(-20px); }
+        .toggle .line3 { transform: rotate(45deg) translate(-6px, -7px); background: var(--p); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 45vh; width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1510511459019-5dee997ddfef?w=1920&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 5%; border-bottom: 1px solid var(--border);
+        }
+        .hero h1 { font-family: 'Space Grotesk'; font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 700; letter-spacing: -1px; }
+        .hero h1 span { color: var(--p); text-shadow: 0 0 20px var(--p); }
+
+        /* --- RESOURCE GRID --- */
+        .section { padding: 80px 8%; }
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .res-card {
+            background: #0d0d0d;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .res-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--p);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .res-img-container { height: 180px; position: relative; overflow: hidden; background: #111; }
+        .res-img-container::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, transparent, #0d0d0d); }
+        .res-img-container img { width: 100%; height: 100%; object-fit: cover; opacity: 0.4; transition: 0.5s; }
+        .res-card:hover .res-img-container img { opacity: 0.7; transform: scale(1.1); }
+
+        .res-content { padding: 25px; }
+        .res-tag { 
+            background: rgba(0, 242, 255, 0.1); color: var(--p); font-size: 0.65rem; 
+            padding: 5px 12px; border-radius: 50px; text-transform: uppercase; 
+            font-weight: 800; border: 1px solid var(--p); margin-bottom: 15px; display: inline-block;
+        }
+        .res-content h3 { font-family: 'Space Grotesk'; font-size: 1.4rem; margin-bottom: 10px; color: #fff; }
+        .res-content p { font-size: 0.85rem; color: #888; line-height: 1.6; }
+
+        /* --- COMEDY SECTION --- */
+        .comedy-box {
+            margin-top: 60px;
+            background: var(--glass);
+            border: 1px solid var(--s);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+        .comedy-box h2 { font-family: 'Space Grotesk'; color: var(--p); margin-bottom: 15px; }
+        .comedy-box p { color: #ccc; line-height: 1.8; font-style: italic; }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95); display: none; justify-content: center; align-items: center;
+            z-index: 3000; padding: 20px;
+        }
+        .modal-content {
+            background: #0d0d0d; width: 100%; max-width: 700px; max-height: 80vh;
+            overflow-y: auto; border-radius: 20px; border: 1px solid var(--p);
+            position: relative; animation: modalIn 0.3s ease; padding: 40px;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 2rem; color: #fff; cursor: pointer; }
+        
+        .roadmap-step { border-left: 2px dashed var(--p); padding-left: 20px; margin-bottom: 25px; position: relative; }
+        .roadmap-step::before { content: ''; position: absolute; left: -7px; top: 0; width: 12px; height: 12px; background: var(--p); border-radius: 50%; box-shadow: 0 0 10px var(--p); }
+        .roadmap-step h4 { color: var(--p); margin-bottom: 5px; font-family: 'Space Grotesk'; }
+        .roadmap-step p { font-size: 0.9rem; color: #ccc; }
+
+        /* --- FOOTER --- */
+        footer { padding: 60px 5%; background: #050505; border-top: 1px solid var(--border); text-align: center; }
+        .footer-logo { font-family: 'Space Grotesk'; font-size: 1.5rem; font-weight: 900; color: var(--p); margin-bottom: 10px; }
+        .socials { margin: 25px 0; display: flex; justify-content: center; gap: 20px; }
+        .socials a { color: #fff; font-size: 1.8rem; transition: 0.3s; }
+        .socials a:hover { color: var(--p); transform: translateY(-5px); }
+
+        @media (max-width: 600px) {
+            .section { padding: 40px 5%; }
+            .modal-content { padding: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="navbar">
+        <a href="index.html" class="logo">TheUnplaced<span>Coder</span></a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="memes.html">Memes</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="resources.html" class="active">Resources</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <div class="line1"></div><div class="line2"></div><div class="line3"></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 data-aos="zoom-out">Cheat <span>Codes</span></h1>
+        <p style="color: #666; font-family: 'Fira Code'; margin-top: 10px;">// Documentation se darr lagta hai? Idhar aao.</p>
+    </section>
+
+    <section class="section">
+        <div class="resource-grid">
+            
+            <div class="res-card" data-aos="fade-up" onclick="openRoadmap('mern')">
+                <div class="res-img-container"><img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800"></div>
+                <div class="res-content">
+                    <span class="res-tag">Full Stack</span>
+                    <h3>MERN Mastery Roadmap</h3>
+                    <p>React se lekar MongoDB tak ka full jugaad. Click kar aur rasta dekh!</p>
+                </div>
+            </div>
+
+            <div class="res-card" data-aos="fade-up" data-aos-delay="100" onclick="openRoadmap('dsa')">
+                <div class="res-img-container"><img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800"></div>
+                <div class="res-content">
+                    <span class="res-tag">Placement Prep</span>
+                    <h3>DSA Sheet</h3>
+                    <p>150 questions jo interviewers ke favourite hain. Bas dimaag mat ghumana.</p>
+                </div>
+            </div>
+
+            <div class="res-card" data-aos="fade-up" data-aos-delay="200" onclick="openRoadmap('intern')">
+                <div class="res-img-container"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800"></div>
+                <div class="res-content">
+                    <span class="res-tag">Career Guide</span>
+                    <h3>Internship Cracker</h3>
+                    <p>Cisco jaisi internships kaise milti hain? Saara raaz yahan hai.</p>
+                </div>
+            </div>
+
+            <div class="res-card" data-aos="fade-up" onclick="openRoadmap('java')">
+                <div class="res-img-container"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800"></div>
+                <div class="res-content">
+                    <span class="res-tag">Core Tech</span>
+                    <h3>Java Survival Kit</h3>
+                    <p>Classes, Objects aur utne hi dukh. Java seekh lo, corporate life set hai bade!</p>
+                </div>
+            </div>
+
+            <div class="res-card" data-aos="fade-up" data-aos-delay="100" onclick="openRoadmap('ai')">
+                <div class="res-img-container"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800"></div>
+                <div class="res-content">
+                    <span class="res-tag">Futuristic</span>
+                    <h3>Deep Learning Sandbox</h3>
+                    <p>CNN, RNN aur optimizers ka dher. Bhopal ki garmi se zyada hot topics hain isme.</p>
+                </div>
+            </div>
+
+            <div class="res-card" data-aos="fade-up" data-aos-delay="200" onclick="openRoadmap('resume')">
+                <div class="res-img-container"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800"></div>
+                <div class="res-content">
+                    <span class="res-tag">Job Hunting</span>
+                    <h3>Resume Cheat Codes</h3>
+                    <p>Aisa resume ki HR bhi bole—"Bhai tera logic OP hai, kal se join kar le!"</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="comedy-box" data-aos="zoom-in">
+            <h2>Bhopali <span>Engineer</span> ki Kahani 😂</h2>
+            <p>
+                "Log puchte hain coding kaise seekhi? Maine kaha—College ki 75% attendance se bachne ke jugaad ne hi 
+                asli logic building sikhayi hai! Jab Proctor sir ka call aata hai aur tum backend deploy kar rahe hote ho, 
+                wahi asli stress management hai bade. Placement toh ek 'Feature' hai, coding meri 'Source Code' hai."
+            </p>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="roadmapBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-logo">TheUnplaced<span>Coder</span></div>
+        <div class="socials">
+            <a href="https://instagram.com/TheUnplacedCoder"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com/AbhikSharma1"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/abhik-sharma-048722272/"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p style="font-size: 0.7rem; color: #444;">&copy; 2026 TheUnplacedCoder | Abhik@1623🐦‍🔥</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => { navLinks.classList.toggle('nav-active'); hamburger.classList.toggle('toggle'); });
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Roadmap Data
+        const roadmaps = {
+            mern: `
+                <h2 style="color:var(--p); margin-bottom:20px; font-family:'Space Grotesk'">MERN Roadmap 🚀</h2>
+                <div class="roadmap-step"><h4>HTML/CSS/JS Basics</h4><p>Pehle skeleton banao, fir JS se jaan daalo.</p></div>
+                <div class="roadmap-step"><h4>React Hooks</h4><p>State aur Props mein mat phaso, hooks ko pakdo.</p></div>
+                <div class="roadmap-step"><h4>Express APIs</h4><p>Frontend ke liye raste banao.</p></div>
+                <p style="color:#888; font-style:italic">Pro-Tip: "Project banao, tutorial hell mein mat jao!"</p>
+            `,
+            dsa: `
+                <h2 style="color:var(--p); margin-bottom:20px; font-family:'Space Grotesk'">DSA Strategy 🧠</h2>
+                <div class="roadmap-step"><h4>Arrays & Strings</h4><p>Basics yahi hain bade, dhang se kar lo.</p></div>
+                <div class="roadmap-step"><h4>LinkedList & Trees</h4><p>Pointer ka khel hai, confused mat hona.</p></div>
+                <div class="roadmap-step"><h4>DP & Graphs</h4><p>Isko dekh kar log rone lagte hain, par yehi selection dilayega.</p></div>
+            `,
+            intern: `
+                <h2 style="color:var(--p); margin-bottom:20px; font-family:'Space Grotesk'">Internship Crackers 💼</h2>
+                <div class="roadmap-step"><h4>Portfolio Build</h4><p>Resume se zyada projects bolte hain.</p></div>
+                <div class="roadmap-step"><h4>LinkedIn DM</h4><p>Networking karo par 'Hi' bolke mat chhod dena.</p></div>
+            `,
+            java: `
+                <h2 style="color:var(--p); margin-bottom:20px; font-family:'Space Grotesk'">Java Roadmap ☕</h2>
+                <div class="roadmap-step"><h4>OOPs Concepts</h4><p>Inheritance aur Abstraction hi asli property hai.</p></div>
+                <div class="roadmap-step"><h4>Spring Boot</h4><p>Enterprise level ka magic seekho.</p></div>
+            `,
+            ai: `
+                <h2 style="color:var(--p); margin-bottom:20px; font-family:'Space Grotesk'">AI/ML Roadmap 🤖</h2>
+                <div class="roadmap-step"><h4>Math & Python</h4><p>Linear Algebra aur Pandas se dosti karo.</p></div>
+                <div class="roadmap-step"><h4>Models</h4><p>CNN, RNN aur Transformers tak ka rasta.</p></div>
+            `,
+            resume: `
+                <h2 style="color:var(--p); margin-bottom:20px; font-family:'Space Grotesk'">Resume Hacks 📑</h2>
+                <div class="roadmap-step"><h4>ATS Friendliness</h4><p>Faltu designs htao, keywords daalo.</p></div>
+                <div class="roadmap-step"><h4>Action Verbs</h4><p>'Made' ki jagah 'Engineered' ya 'Orchestrated' likho bade.</p></div>
+            `
+        };
+
+        function openRoadmap(key) {
+            document.getElementById('roadmapBody').innerHTML = roadmaps[key];
+            document.getElementById('modalOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = e => { if (e.target.id == 'modalOverlay') closeModal(); }
+    </script>
+</body>
+</html>
